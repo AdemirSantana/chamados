@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row"> 
+        <div class="col-md-6 col-md-offset-3"> 
+            {% if session['nome'] %} 
+            <h2>Bem-vindo, {{ session['nome'] }}.</h2> 
+            <a href="/add" class="btn btn-primary">Adicionar Chamado</a>
+            <h3>Seus Chamados</h3>
+            {% if chamados %} <!-- Verifica se chamados existe e não está vazio -->
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Descrição</th>
+                        <th>Data Criação</th>
+                        <th>Status</th>
+                        <th>Data Atualização</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for chamado in chamados %}
+                    <tr>
+                        <td>{{ chamado.id }}</td>
+                        <td>{{ chamado.titulo }}</td>
+                        <td>{{ chamado.descricao }}</td>
+                        <td>{{ chamado.data_criacao.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>{{ chamado.status }}</td>
+                        <td>{{ chamado.data_atualizacao.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>
+                            <a href="/edit/{{ chamado.id }}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="/delete/{{ chamado.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir este chamado?')">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>Você ainda não possui chamados cadastrados.</p>
+            {% endif %}
+            {% else %} 
+            <h2>Bem-vindo.</h2> 
+            <p>Você ainda não está logado. <a href="/login">Faça login</a> ou <a href="/register">cadastre-se</a>.</p> 
+            {% endif %} 
+        </div> 
+    </div>
+</div>
+{% endblock %}

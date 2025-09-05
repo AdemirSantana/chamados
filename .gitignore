@@ -1,0 +1,56 @@
+# Arquivos e diretórios do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Banco de dados SQLite
+chamados.db
+
+# Ambientes virtuais
+venv/
+env/
+.venv/
+
+# Arquivos de configuração local
+*.env
+*.local
+config.py
+
+# Arquivos temporários e de cache
+*.log
+*.pid
+*.seed
+*.swp
+*.swo
+*.swn
+
+# Diretórios de build e distribuição
+build/
+dist/
+*.egg-info/
+
+# Arquivos de IDE/editor
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos de backup
+*.bak
+*.backup
+
+# Diretórios de dependências instaladas
+instance/
+site-packages/
+
+# Arquivos de teste e cobertura
+.coverage
+coverage.xml
+*.cover
+*.cache
+nosetests.xml
+pytest_cache/

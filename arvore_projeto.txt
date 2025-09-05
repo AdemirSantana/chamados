@@ -1,0 +1,19 @@
+.
+├── app.py
+├── arvore_projeto.txt
+├── instance
+│   └── chamados.db
+├── requirements.txt
+├── src
+│   └── models
+│       ├── chamado.py
+│       └── usuario.py
+└── templates
+    ├── add_chamado.html
+    ├── edit_chamado.html
+    ├── home.html
+    ├── layout.html
+    ├── login.html
+    └── register.html
+
+5 directories, 12 files

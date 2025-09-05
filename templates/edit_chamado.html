@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block title %}Editar Chamado{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="text-align: center;">Editar Chamado</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form action="/edit/{{ chamado.id }}" method="post" class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Título:</label>
+                    <input type="text" name="titulo" class="form-control" value="{{ chamado.titulo }}" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Status:</label>
+                    <select name="status" class="form-control" required>
+                        <option value="aberto" {% if chamado.status == 'aberto' %}selected{% endif %}>Aberto</option>
+                        <option value="em_andamento" {% if chamado.status == 'em_andamento' %}selected{% endif %}>Em Andamento</option>
+                        <option value="pausado" {% if chamado.status == 'pausado' %}selected{% endif %}>Pausado</option>
+                        <option value="finalizado" {% if chamado.status == 'finalizado' %}selected{% endif %}>Finalizado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>Descrição:</label>
+                    <textarea name="descricao" class="form-control" required>{{ chamado.descricao }}</textarea>
+                </div>
+            </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-block btn-success">Atualizar</button>
+    </form>
+</div>
+{% endblock %}
